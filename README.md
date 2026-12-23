@@ -1,33 +1,41 @@
 # SHealth Tweak
 
-[中文](README.zh-CN.md)
+[English](README.en.md)
 
-Xposed module for Samsung Health: unlock FeatureList debug features, bypass developer key verification, and spoof region.
+一个 LSPosed 模块，用来打开 Samsung Health 的调试和隐藏功能，并放宽部分设备和地区限制。手表功能还支持 Samsung Health Monitor 和 Galaxy Watch Manager。
 
-## Features
+## 功能
 
-- **Developer mode** — Skips `FeatureSettingOn` / `CscManagerOn` file detection and Developer Key validation, enabling all FeatureList debug toggles directly and revealing the developer entry in the About page.
-- **Region spoof** — Rewrites the region (including Samsung Account country code) to the selected area to unlock region-locked features.
+- **开发者模式**：直接打开 Samsung Health 的调试功能，并显示「关于」页里的开发者设置入口。默认开启。
+- **地区伪装**：把 Samsung Health 识别到的账号地区改成所选地区。
+- **隐藏功能**：尝试显示动画报告、跑鞋里程、相机 OCR、生命体征和活力等入口。
+- **Health Assist 与 ScanMeal**：放宽部分设备和地区限制。功能是否可用仍取决于三星服务器。
+- **围经期自评**：显示自评和重测入口，不会修改已有的周期记录。
+- **手表血压兼容**：让非三星手机也能尝试启用手表血压。需要官方应用、兼容手表和袖带校准，不会伪造测量数据。睡眠呼吸暂停还会检查手表固件和地区，不一定能解锁。
+- **隐藏桌面图标**：开启后从桌面隐藏本模块，仍可从 LSPosed 打开设置并恢复图标。
 
-## Usage
+## 升级到 2.0.2
 
-1. Install the APK and enable `com.sec.android.app.shealth` in LSPosed (scope declared in `META-INF/xposed/scope.list`).
-2. Open SHealth Tweak → toggle features (defaults: developer mode on, region spoof off).
-3. Settings → About Samsung Health → SetFeatures to open the debug list.
-4. Tap **Apply & restart** to force-stop and relaunch Samsung Health.
+2.0.2 换用了新包名 `dev.alt0191.shealthtweak`，旧版无法直接覆盖升级。请先卸载旧模块，再安装新版，然后在 LSPosed 中重新启用并勾选作用域。原来的开关也需要重新设置。
 
-## Build
+## 安装和使用
 
-```bash
-./gradlew assembleDebug
-```
+1. 安装 APK，并在 LSPosed 中启用 `dev.alt0191.shealthtweak`。
+2. 至少勾选 **Samsung Health**。使用手表功能时，再勾选 **Samsung Health Monitor** 和 **Galaxy Watch Manager**。
+3. 打开 SHealth Tweak，选择需要的功能。
+4. 点击 **应用并重启**，让相关应用重新加载设置。
 
-## Compatibility
+## 下载
 
-- Samsung Health: 7.x global (verified on 7.1.0.053) — CN variant not supported
-- Android: 10+ (minSdk 29)
-- Framework: LSPosed (Modern Xposed API 102)
+请从 [GitHub Releases](https://github.com/Xposed-Modules-Repo/dev.alt0191.shealthtweak/releases/latest) 下载最新 APK。
 
-## License
+## 兼容性
 
-MIT
+- Android 10 或更高版本，需要 LSPosed。
+- 支持 Samsung Health 7.x 国际版，中国大陆版不可用。
+- 手表血压功能主要针对 Samsung Health Monitor 1.5.4.004 和 Galaxy Watch Manager 2.2.11。
+- 部分功能取决于三星账号、地区、服务器和手表固件。三星更新应用后，相关功能可能需要等待模块适配。
+
+## 源码
+
+[alt-0191/shealth-tweak](https://github.com/alt-0191/shealth-tweak)
